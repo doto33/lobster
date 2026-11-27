@@ -10,7 +10,9 @@ permissions:
 
 jobs:
   build-windows:
-    runs-on: windows-latest
+    # Explicitly use the runner image with Visual Studio 2022 installed.
+    # This avoids generator detection failures on changing windows-latest images.
+    runs-on: windows-2022
     steps:
       - name: Checkout
         uses: actions/checkout@v4
